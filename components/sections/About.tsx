@@ -91,6 +91,7 @@ export default function About() {
                 alt="Портрет Евгении Роханской"
                 width={1152}
                 height={1366}
+                quality={70}
                 sizes="(max-width: 640px) 90vw, (max-width: 1024px) 60vw, 38vw"
                 className="relative z-10 block h-auto w-full object-contain object-bottom"
               />
