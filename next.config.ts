@@ -8,8 +8,9 @@ const nextConfig: NextConfig = {
     1200, 1920, 2048, 3840
   ],
   formats: ['image/webp'],
-},
-  /* config options here */
+  qualities: [70, 75],
+  },
+
   experimental: {
     agentFeedback: true,
   },

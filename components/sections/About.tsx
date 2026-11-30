@@ -85,13 +85,14 @@ export default function About() {
                 <div className="portrait-blob portrait-blob--two" />
               </div>
 
-              {/* Фотография Евгении */}
+              {/* Фотография */}
               <Image
                 src="/images/roh-ev-portret.png"
                 alt="Портрет Евгении Роханской"
                 width={1152}
                 height={1366}
                 quality={70}
+                preload
                 sizes="(max-width: 640px) 90vw, (max-width: 1024px) 60vw, 38vw"
                 className="relative z-10 block h-auto w-full object-contain object-bottom"
               />
