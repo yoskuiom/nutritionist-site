@@ -28,7 +28,6 @@ export default function About() {
 
           <div className="max-w-[760px]">
 
-            {/* Подзаголовок с профессией */}
             <p
               className="mt-3 max-w-[690px] text-[clamp(1.35rem,2.2vw,2.15rem)] leading-[1.25] font-bold tracking-[-0.025em] text-forest"
             >

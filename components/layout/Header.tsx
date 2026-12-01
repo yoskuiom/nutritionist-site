@@ -1,11 +1,11 @@
 'use client';
-
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import BookingLink from '@/components/ui/BookingLink';
 import { site } from '@/data/site';
 
 const links = [
+  { href: '#education', label: 'Образование' },
   { href: '#zaprosi', label: 'Запросы' },
   { href: '#format', label: 'Формат' },
   { href: '#pricing', label: 'Тарифы' },
@@ -15,9 +15,27 @@ const links = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    const removeHash = () => {
+      if (!window.location.hash) return;
+
+      window.history.replaceState(
+        window.history.state,
+        '',
+        window.location.pathname + window.location.search
+      );
+    };
+
+    window.addEventListener('hashchange', removeHash);
+
+    return () => {
+      window.removeEventListener('hashchange', removeHash);
+    };
+  }, []);
+
   return (
     <header className="site-header sticky top-0 z-50 border-b border-[#E9E9E2]/80 bg-cream/95 backdrop-blur-md">
-      <div className="site-container flex min-h-[76px] items-center justify-between gap-4 py-3">
+      <div className="site-container flex min-h-19 items-center justify-between gap-4 py-3">
         <a href="#top" onClick={() => setMenuOpen(false)} className="inline-flex min-w-0 items-center gap-3" aria-label="На главную">
           <Image src="/icons/logo-aloe.svg" alt="" width={34} height={34} className="shrink-0" />
           <span className="rounded-full border border-olive/50 px-4 py-2 text-[13px] font-medium leading-tight whitespace-nowrap text-forest sm:text-sm
@@ -56,8 +74,11 @@ export default function Header() {
 
       <div
         inert={!menuOpen}
-        className={`grid transition-[grid-template-rows,opacity]
-    duration-450 ease-in-out motion-reduce:transition-none
+        className={`absolute inset-x-0 top-full z-50
+    grid bg-cream
+    transition-[grid-template-rows,opacity]
+    duration-[400ms] ease-in-out
+    motion-reduce:transition-none
     md:hidden
     ${menuOpen
             ? "grid-rows-[1fr] opacity-100"
@@ -68,7 +89,7 @@ export default function Header() {
           <nav
             id="mobile-menu"
             aria-label="Мобильная навигация"
-            className="absolute inset-x-0 top-full z-50 border-t border-olive/15 bg-cream px-6 pb-6 pt-3"
+            className="inset-x-0 top-full z-50 border-t border-olive/15 bg-cream px-6 pb-6 pt-3"
           >
             <div className="mx-auto flex max-w-xl flex-col gap-1">
               {links.map((link) => (
@@ -94,5 +115,8 @@ export default function Header() {
         </div>
       </div>
     </header>
+
   );
+
+
 }
