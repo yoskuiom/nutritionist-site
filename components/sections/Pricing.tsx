@@ -18,7 +18,7 @@ export default function Pricing() {
         <div className="grid gap-5 lg:grid-cols-3 lg:items-stretch">
           {tariffs.map((tariff) => (
             <article key={tariff.id} className={`flex flex-col rounded-[34px] border p-6 sm:p-8 ${tariff.featured ? 'border-olive/60 bg-pale/75 shadow-[0_14px_38px_rgba(33,57,33,0.07)]' : 'border-olive/35 bg-cream/90'}`}>
-              {/* {tariff.featured && <p className="mb-4 w-fit rounded-full bg-sage px-3 py-1 text-xs font-bold text-forest">Популярный формат</p>} */}
+              
               <h3 className="min-h-[58px] text-2xl leading-tight font-extrabold text-olive">{tariff.name}</h3>
               {tariff.duration && <p className="mt-2 text-lg font-bold text-forest">{tariff.duration}</p>}
               <p className="mt-5 text-sm leading-relaxed text-forest/80 sm:text-base">{tariff.description}</p>
