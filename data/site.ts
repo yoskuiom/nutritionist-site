@@ -18,10 +18,22 @@ export const site = {
   brand: 'Евгения Роханская',
   profession: 'Нутрициолог',
   consultationDuration: '60 минут',
-  bookingUrl: 'https://l.instagram.com/?u=https%3A%2F%2Fwa.me%2F79243684628%3Futm_source%3Dig%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafhJQhDxWBFkIXyP_LwcQE40LNegeO_0PnQAZM9BrFP-Focx6mcrk3sRBZkgA_aem_yPR-b2y-EssTO2K1NIJVsA&e=AUAJNv-aVHZAJMIwQ0v7FFLe481mKmnaUCCVomCQjXZoiyUks0h93vs8Q-uQKv_p8cMZxaNwSXe3cRbhNNb6nZgceXoQ1CSxS5lr56MzuFWXij_xXmxWKynkjXnrWe3uiz12HAU',
-  email: '',
-  socialUrl: 'https://www.instagram.com/rohanskaya.ev/',
+
+  bookingUrl: 'https://wa.me/79243684628',
+
 } as const;
+
+export const contacts = {
+  instagram: 'https://www.instagram.com/rohanskaya.ev/',
+  instagramUsername: '@rohanskaya.ev',
+
+  telegram: 'https://t.me/RohanskayaEv',
+
+  phone: '+79243684628',
+  phoneDisplay: '+7 (924) 368-46-28',
+
+  whatsapp: 'https://wa.me/79243684628',
+};
 
 /** Titles and main content */
 export const copy = {
@@ -167,12 +179,12 @@ export const tariffs: Tariff[] = [
     description: 'Для тех, кому важно не только получить рекомендации, но и постепенно внедрить их в жизнь, имея возможность задать вопросы и получить обратную связь.',
     features: [
       'Заполнение анкеты для знакомства с вашей ситуацией: питание, привычки, образ жизни и цели.',
-      'Онлайн-консультации.',
+      'Онлайн-консультации*.',
       'Разбор имеющихся анализов.',
       'Персональный план питания и рекомендации по образу жизни и нутрицевтикам при наличии показаний, с учётом противопоказаний и возможных взаимодействий.',
       'Сопровождение в течение месяца с обратной связью, ответами на вопросы и корректировкой рекомендаций по мере необходимости.',
     ],
-    priceRub: 15000,
+    priceRub: 20000,
     featured: true,
     cta: 'Сопровождение начинается с момента заполнения анкеты.',
   },
@@ -182,8 +194,8 @@ export const tariffs: Tariff[] = [
     description: 'Для тех, кто хочет уделить больше времени своему самочувствию, последовательно внедрять рекомендации и получать поддержку на протяжении трёх месяцев.',
     features: [
       'Заполнение анкеты для знакомства с вашей ситуацией: питание, привычки, образ жизни и цели.',
-      'Онлайн-консультации.',
-      'Разбор имеющихся анализов. При необходимости вы получаете индивидуальный список анализов с учётом вашей ситуации.',
+      'Онлайн-консультации*.',
+      'Разбор имеющихся анализов; при необходимости вы получаете индивидуальный список анализов с учётом вашей ситуации.',
       'Разбор результатов анализов.',
       'Персональный план питания и рекомендации по образу жизни и нутрицевтикам при наличии показаний, с учётом противопоказаний и возможных взаимодействий.',
       'Сопровождение в течение трех месяцев с обратной связью, ответами на вопросы и корректировкой рекомендаций по мере необходимости.',
@@ -197,14 +209,12 @@ export function formatRubles(value: number): string {
   return `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;
 }
 
-/** Документы об образовании из предоставленного HTML-перечня. */
 export type EducationCertificate = {
   date: string;
   title: string;
   imageUrl: string;
 };
 
-/** Новые документы добавляй в этот массив. Список выводится по годам. */
 export const educationCertificates: EducationCertificate[] = [
   {
     date: "2026-02-13",
@@ -302,4 +312,3 @@ export const educationCertificates: EducationCertificate[] = [
     imageUrl: "/certificates/08-06-2024.png",
   },
 ];
-

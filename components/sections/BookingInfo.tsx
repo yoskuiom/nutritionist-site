@@ -1,10 +1,6 @@
 import { bookingContent } from '@/data/booking';
 import { formatRubles, tariffs } from '@/data/site';
 
-/**
- * Дополнительная информация под существующей кнопкой записи в Booking.tsx.
- * Никаких новых кнопок или обработчиков здесь нет: прежний BookingLink остаётся на месте.
- */
 export default function BookingInfo() {
   const { payment, steps, feedback, approach, contact } = bookingContent;
 
